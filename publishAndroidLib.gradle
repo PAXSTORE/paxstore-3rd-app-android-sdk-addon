@@ -1,0 +1,107 @@
+apply plugin: 'maven-publish'
+apply plugin: 'signing'
+
+
+ext["signing.keyId"] = ''
+ext["signing.password"] = ''
+ext["signing.secretKeyRingFile"] = ''
+ext["ossrhUsername"] = ''
+ext["ossrhPassword"] = ''
+ext["developerName"] = ''
+
+File secretPropsFile = project.rootProject.file('local.properties')
+if (secretPropsFile.exists()) {
+    println "Found secret props file, loading props"
+    Properties p = new Properties()
+    p.load(new FileInputStream(secretPropsFile))
+    p.each { name, value ->
+        ext[name] = value
+    }
+} else {
+    println "No props file, loading env vars"
+}
+
+
+def PUBLISH_GROUP_ID = 'com.whatspos.sdk'
+
+def PUBLISH_ARTIFACT_ID = "paxstore-3rd-app-android-sdk-custom"
+
+def PUBLISH_VERSION = project.version //获取库gradle里配置好的版本号，只需要维护一份就可以。
+
+android {
+    publishing {
+        singleVariant('release') {
+            withJavadocJar()
+            withSourcesJar()
+        }
+    }
+}
+
+
+publishing {
+    publications {
+        release(MavenPublication) {
+            afterEvaluate {
+                from components.release
+            }
+
+            groupId = PUBLISH_GROUP_ID
+            artifactId = PUBLISH_ARTIFACT_ID
+            version = PUBLISH_VERSION
+
+
+            pom {
+                name = 'paxstore-3rd-app-android-sdk-custom'
+                description = 'PAXSTORE 3rd App Android SDK custom provides the upload log file function for internal customers.'
+                // todo 请替换为实际的私有仓库地址
+                url ='https://github.com/PAXSTORE/paxstore-3rd-app-android-sdk-custom'
+
+                licenses {
+                    license {
+                        name ='The Apache License, Version 2.0'
+                        url ='http://www.apache.org/licenses/LICENSE-2.0.txt'
+                    }
+                }
+
+                developers {
+                    developer {
+                        name = developerName
+                        email ='paxstore-support@paxsz.com'
+                    }
+                }
+
+                scm {
+                    // todo 请替换为实际的私有仓库地址
+                    connection = 'scm:git:github.com/PAXSTORE/paxstore-3rd-app-android-sdk-custom.git'
+                    developerConnection = 'scm:git:ssh://github.com/PAXSTORE/paxstore-3rd-app-android-sdk-custom.git'
+                    url = 'https://github.com/PAXSTORE/paxstore-3rd-app-android-sdk-custom/tree/master'
+                }
+
+            }
+
+        }
+    }
+
+
+    repositories {
+        if (project.version.endsWith('SNAPSHOT')) {
+            maven {
+                url = "https://central.sonatype.com/repository/maven-snapshots/"
+                credentials {
+                    username = ossrhUsername
+                    password = ossrhPassword
+                }
+            }
+        } else {
+            // publish release version, files needed will be generated to build/staging-deploy
+            maven {
+                url = layout.buildDirectory.dir('staging-deploy')
+            }
+        }
+    }
+}
+
+
+signing {
+    sign publishing.publications.release
+}

@@ -1,0 +1,30 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--   INIT TERMINAL FROM THIS APP  -->
+    <uses-permission android:name="com.market.android.app.3RD_TERMINAL_INIT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+
+    <application>
+
+        <!--  MaxStore sends the log upload command to this service,
+              and this service forwards it to the application's own service
+              (with action com.sdk.ext.service.ACTION_TO_DO_UPLOAD_LOGCAT)  -->
+        <service android:name=".ThirdLogcatService"
+            android:foregroundServiceType="dataSync"
+            android:permission="com.market.android.app.sdk.ext.UPLOAD_THIRD_LOGCAT"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.pax.market.service.ACTION_TO_NOTIFY_THIRD_APP_LOGCAT"/>
+                <category android:name="${applicationId}"/>
+            </intent-filter>
+        </service>
+
+        <meta-data
+            android:name="STORE_SDK_CUSTOM_VERSION"
+            android:value="${versionName}" />
+    </application>
+
+
+</manifest>
