@@ -22,7 +22,7 @@ Add the dependency
 
 ```
     implementation 'com.whatspos.sdk:paxstore-3rd-app-android-sdk:11.0.0'
-    implementation 'com.whatspos.sdk:paxstore-3rd-app-android-sdk-custom:1.0.0'
+    implementation 'com.whatspos.sdk:paxstore-3rd-app-android-sdk-custom:11.0.0'
 ```
 
 > For internal distribution, you can also send the AAR built from this repository directly to customers:
