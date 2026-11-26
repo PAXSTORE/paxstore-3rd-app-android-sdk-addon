@@ -56,8 +56,10 @@ public class UploadLogcatService extends IntentService {
             File uploadFile = AppLogManager.createFilteredLogCopy(getApplicationContext(), beginDate, endDate);
 
             if (uploadFile == null) {
-                Log.w(TAG, "No log entries found in the specified date range, skip upload");
-                showToast(getString(R.string.msg_no_log_in_range));
+                // createFilteredLogCopy returns null only on IO failure;
+                // a "no data" file is returned when the date range has no log entries
+                Log.w(TAG, "Failed to create the filtered log copy, skip upload");
+                showToast(getString(R.string.msg_prepare_log_failed));
                 return;
             }
             Log.w(TAG, "Upload file: " + uploadFile.getAbsolutePath());

@@ -16,6 +16,8 @@ import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * A minimal demo which shows how to integrate the upload log file function:
@@ -29,6 +31,9 @@ public class MainActivity extends AppCompatActivity {
     private static final String TAG = MainActivity.class.getSimpleName();
 
     private TextView statusTextView;
+    private Button btnUpload;
+    // uploadLogFile() is a synchronous network API, it must not run on the main thread
+    private final ExecutorService uploadExecutor = Executors.newSingleThreadExecutor();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,37 +48,60 @@ public class MainActivity extends AppCompatActivity {
             updateStatus("Log appended:\n" + logLine);
         });
 
-        Button btnUpload = findViewById(R.id.btn_upload);
+        btnUpload = findViewById(R.id.btn_upload);
         btnUpload.setOnClickListener(v -> uploadLogNow());
     }
 
     /**
      * Upload the whole app log file manually with the same API
      * which is used in {@link UploadLogcatService}.
+     *
+     * Note: uploadLogFile() performs a synchronous HTTP request (file size up to 100MB),
+     * so it must run on a background thread instead of the main thread.
      */
     private void uploadLogNow() {
-        File logFile = AppLogManager.getLogFile(getApplicationContext());
+        final File logFile = AppLogManager.getLogFile(getApplicationContext());
         if (!logFile.exists() || logFile.length() == 0) {
             Toast.makeText(this, R.string.msg_no_log_file, Toast.LENGTH_SHORT).show();
             return;
         }
 
-        ApkLogDto apkLogDto = new ApkLogDto();
+        final ApkLogDto apkLogDto = new ApkLogDto();
         apkLogDto.setPackageName(getPackageName());
         apkLogDto.setTitle("AppOperationLog");
         apkLogDto.setLogFileName(logFile.getName());
         apkLogDto.setRemark(getString(R.string.app_name) + "-" + BuildConfig.VERSION_NAME);
 
-        try {
-            SdkObject sdkObject = StoreSdkCustom.getInstance().fileUploader().uploadLogFile(logFile, apkLogDto);
-            String time = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date());
-            updateStatus(time + " Upload result:\nbusinessCode = " + sdkObject.getBusinessCode()
-                    + "\nmessage = " + sdkObject.getMessage());
-        } catch (NotInitException e) {
-            updateStatus("Upload failed, SDK not initialized: " + e.getMessage());
-        } catch (Exception e) {
-            updateStatus("Upload failed: " + e.getMessage());
-        }
+        btnUpload.setEnabled(false);
+        updateStatus("Uploading...");
+
+        uploadExecutor.execute(() -> {
+            String result;
+            try {
+                SdkObject sdkObject = StoreSdkCustom.getInstance().fileUploader().uploadLogFile(logFile, apkLogDto);
+                String time = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date());
+                result = time + " Upload result:\nbusinessCode = " + sdkObject.getBusinessCode()
+                        + "\nmessage = " + sdkObject.getMessage();
+            } catch (NotInitException e) {
+                result = "Upload failed, SDK not initialized: " + e.getMessage();
+            } catch (Exception e) {
+                result = "Upload failed: " + e.getMessage();
+            }
+            final String finalResult = result;
+            runOnUiThread(() -> {
+                if (isDestroyed() || isFinishing()) {
+                    return;
+                }
+                btnUpload.setEnabled(true);
+                updateStatus(finalResult);
+            });
+        });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        uploadExecutor.shutdownNow();
     }
 
     private void updateStatus(String text) {

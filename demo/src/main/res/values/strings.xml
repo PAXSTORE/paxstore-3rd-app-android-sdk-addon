@@ -4,5 +4,5 @@
     <string name="label_append_log">Append a test log</string>
     <string name="label_upload_now">Upload log now</string>
     <string name="msg_no_log_file">No log file found, please append a test log first</string>
-    <string name="msg_no_log_in_range">No log entries found in the specified date range</string>
+    <string name="msg_prepare_log_failed">Failed to prepare the log file for upload</string>
 </resources>

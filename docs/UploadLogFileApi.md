@@ -89,6 +89,13 @@ increased for large file uploads:
 public SdkObject uploadLogFile(File file, ApkLogDto apkLogDto)
 ```
 
+> **Important:** `uploadLogFile` is a **synchronous** API which performs a blocking HTTP
+> request (the file size can be up to 100MB). Do **not** call it on the main thread,
+> otherwise it throws `NetworkOnMainThreadException` and may cause an ANR. Run it in a
+> background thread (e.g. `Thread`, `Executors.newSingleThreadExecutor()`, or an
+> `IntentService` like `UploadLogcatService`) and post the result back to the main
+> thread afterwards.
+
 | Parameter | Type      | Description                                           |
 | --------- | --------- | ----------------------------------------------------- |
 | file      | File      | The file to be uploaded                      |
