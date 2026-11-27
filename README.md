@@ -1,8 +1,6 @@
 # PAXSTORE 3rd App Android SDK Custom
 
-This is a standalone SDK extracted from [paxstore-3rd-app-android-sdk-ext](https://github.com/PAXSTORE/paxstore-3rd-app-android-sdk-ext), which **only** provides the **Upload Log File** function. It is maintained in this private repository for internal customers.
-
-> **Note:** This is a private repository for internal use only. Please do not publish it to any public maven repository.
+This is the extention for the android sdk, which includes some special features that not exist in Android Sdk. The services currently include the following features:
 
 ## Features
 
@@ -24,9 +22,6 @@ Add the dependency
     implementation 'com.whatspos.sdk:paxstore-3rd-app-android-sdk:11.0.0'
     implementation 'com.whatspos.sdk:paxstore-3rd-app-android-sdk-custom:11.0.0'
 ```
-
-> For internal distribution, you can also send the AAR built from this repository directly to customers:
-> `sdk/build/outputs/aar/sdk-release.aar`
 
 ## Permissions
 PAXSTORE Android SDK need the following permissions, please add them in AndroidManifest.xml.
@@ -95,22 +90,6 @@ Please refer to the [Upload Log File](docs/UploadLogFileApi.md) integration guid
 - the application-side `UploadLogcatService` declaration which receives the upload command from the SDK
 - the `uploadLogFile` API definition and error codes
 
-## Migrating from paxstore-3rd-app-android-sdk-ext
-
-If your application already integrated the ext SDK and only needs the Upload Log File function, replace the ext dependency with this custom SDK and update the package name:
-
-| Item | ext SDK | custom SDK |
-| ---- | ------- | ---------- |
-| Dependency | `com.whatspos.sdk:paxstore-3rd-app-android-sdk-ext` | `com.whatspos.sdk:paxstore-3rd-app-android-sdk-custom` |
-| Entry class | `com.pax.market.android.app.sdk.ext.StoreSdkExtention` | `com.pax.market.android.app.sdk.custom.StoreSdkCustom` |
-| Upload API | `com.pax.market.android.app.sdk.ext.apis.FileUploader` | `com.pax.market.android.app.sdk.custom.apis.FileUploader` |
-| DTO | `com.pax.market.android.app.sdk.ext.apis.dto.ApkLogDto` | `com.pax.market.android.app.sdk.custom.apis.dto.ApkLogDto` |
-| Constants | `com.pax.market.android.app.sdk.ext.CommonConstants` | `com.pax.market.android.app.sdk.custom.CommonConstants` |
-
-The Action strings (`com.sdk.ext.service.ACTION_TO_DO_UPLOAD_LOGCAT`), the intent extras (`THIRD_LOGCAT_BEGIN_DATE` / `THIRD_LOGCAT_END_DATE`) and the `Third_Logcat` meta-data are **unchanged**, so the MaxStore platform side needs no modification.
-
-> **Important:** do NOT keep both the ext SDK and this custom SDK in the same application, they declare the same MaxStore-recognized components and would conflict.
-
 ## Demo
 
 The `demo` module is a minimal application which shows the full integration:
@@ -124,7 +103,7 @@ Build and install the demo:
 
     ./gradlew :demo:assembleDebug
 
-## Publishing (internal)
+## Publishing
 
 Release builds publish artifacts to `sdk/build/staging-deploy`:
 
