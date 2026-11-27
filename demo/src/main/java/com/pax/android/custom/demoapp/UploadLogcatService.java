@@ -1,4 +1,4 @@
-package com.pax.android.customdemoapp;
+package com.pax.android.custom.demoapp;
 
 import android.app.IntentService;
 import android.content.Intent;
