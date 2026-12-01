@@ -1,7 +1,7 @@
-package com.pax.market.android.app.sdk.custom.apis;
+package com.pax.market.android.app.sdk.addon.apis;
 
 
-import com.pax.market.android.app.sdk.custom.apis.dto.ApkLogDto;
+import com.pax.market.android.app.sdk.addon.apis.dto.ApkLogDto;
 import com.pax.market.api.sdk.java.base.api.BaseApi;
 import com.pax.market.api.sdk.java.base.constant.Constants;
 import com.pax.market.api.sdk.java.base.constant.ResultCode;

@@ -1,23 +1,23 @@
-package com.pax.market.android.app.sdk.custom;
+package com.pax.market.android.app.sdk.addon;
 
 import com.pax.market.android.app.sdk.BaseApiService;
 import com.pax.market.android.app.sdk.StoreSdk;
-import com.pax.market.android.app.sdk.custom.apis.FileUploader;
+import com.pax.market.android.app.sdk.addon.apis.FileUploader;
 import com.pax.market.api.sdk.java.base.exception.NotInitException;
 
 /**
- * The entry of the custom SDK for internal customers,
+ * The entry of the addon SDK,
  * which only provides the upload log file function.
  */
-public class StoreSdkCustom extends StoreSdk {
+public class StoreSdkAddon extends StoreSdk {
 
 
-    private static volatile StoreSdkCustom instance;
+    private static volatile StoreSdkAddon instance;
 
     private FileUploader fileUploader;
 
 
-    public StoreSdkCustom() {
+    public StoreSdkAddon() {
         StoreSdk.getInstance().acquireSemaphore();
         this.context = StoreSdk.getInstance().context;
         this.url = StoreSdk.getInstance().url;
@@ -27,11 +27,11 @@ public class StoreSdkCustom extends StoreSdk {
         this.terminalModel = StoreSdk.getInstance().terminalModel;
     }
 
-    public static StoreSdkCustom getInstance() {
+    public static StoreSdkAddon getInstance() {
         if (instance == null) {
-            synchronized (StoreSdkCustom.class) {
+            synchronized (StoreSdkAddon.class) {
                 if (instance == null) {
-                    instance = new StoreSdkCustom();
+                    instance = new StoreSdkAddon();
                 }
             }
         }

@@ -1,4 +1,4 @@
-package com.pax.market.android.app.sdk.custom;
+package com.pax.market.android.app.sdk.addon;
 
 public class CommonConstants {
 

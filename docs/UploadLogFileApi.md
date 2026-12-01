@@ -31,7 +31,7 @@ Refer to the [SetUp](../README.md)
 ```
 
 > The SDK manifest already declares the internal `ThirdLogcatService`
-> (`com.pax.market.android.app.sdk.custom.ThirdLogcatService`), which receives the command
+> (`com.pax.market.android.app.sdk.addon.ThirdLogcatService`), which receives the command
 > from MaxStore (action `com.pax.market.service.ACTION_TO_NOTIFY_THIRD_APP_LOGCAT`) and
 > forwards it to the service above with the date range extras. You do not need to declare
 > it in your own manifest, it is merged automatically.
@@ -45,9 +45,9 @@ When MaxStore triggers the upload log service, the Intent carries the following 
 | THIRD_LOGCAT_BEGIN_DATE    | String | The begin date of the log collection     | `yyyy-MM-dd` (e.g. `2026-07-28`) |
 | THIRD_LOGCAT_END_DATE      | String | The end date of the log collection       | `yyyy-MM-dd` (e.g. `2026-07-28`) |
 
-> **Note:** Both `THIRD_LOGCAT_BEGIN_DATE` and `THIRD_LOGCAT_END_DATE` are defined in `com.pax.market.android.app.sdk.custom.CommonConstants`. The date values follow the `yyyy-MM-dd` format, for example `2026-07-28`.
+> **Note:** Both `THIRD_LOGCAT_BEGIN_DATE` and `THIRD_LOGCAT_END_DATE` are defined in `com.pax.market.android.app.sdk.addon.CommonConstants`. The date values follow the `yyyy-MM-dd` format, for example `2026-07-28`.
 
-com.pax.market.android.app.sdk.custom.apis.FileUploader extends BaseApi
+com.pax.market.android.app.sdk.addon.apis.FileUploader extends BaseApi
 
 ### 1. The Constructor of FileUploader
 
@@ -67,17 +67,17 @@ com.pax.market.android.app.sdk.custom.apis.FileUploader extends BaseApi
 | terminalSN | String | The terminal SN |
 
 Usually you do not create the `FileUploader` by yourself, just get it from the SDK entry class
-`com.pax.market.android.app.sdk.custom.StoreSdkCustom` (which is initialized together with `StoreSdk`):
+`com.pax.market.android.app.sdk.addon.StoreSdkAddon` (which is initialized together with `StoreSdk`):
 
 ```
-    SdkObject sdkObject = StoreSdkCustom.getInstance().fileUploader().uploadLogFile(file, apkLogDto);
+    SdkObject sdkObject = StoreSdkAddon.getInstance().fileUploader().uploadLogFile(file, apkLogDto);
 ```
 
 The `FileUploader` also supports custom timeouts (default 30s), which are recommended to be
 increased for large file uploads:
 
 ```
-    FileUploader uploader = StoreSdkCustom.getInstance().fileUploader();
+    FileUploader uploader = StoreSdkAddon.getInstance().fileUploader();
     uploader.setConnectTimeout(30000);
     uploader.setReadTimeout(60000);
     uploader.setWriteTimeout(120000);
@@ -99,7 +99,7 @@ public SdkObject uploadLogFile(File file, ApkLogDto apkLogDto)
 | Parameter | Type      | Description                                           |
 | --------- | --------- | ----------------------------------------------------- |
 | file      | File      | The file to be uploaded                      |
-| apkLogDto | ApkLogDto | com.pax.market.android.app.sdk.custom.apis.dto.ApkLogDto |
+| apkLogDto | ApkLogDto | com.pax.market.android.app.sdk.addon.apis.dto.ApkLogDto |
 
 **com.pax.market.api.sdk.java.base.dto.SdkObject**
 
@@ -110,7 +110,7 @@ The base object
 | businessCode | int    | The result code, the default value is -1 |
 | message      | String | The result message                       |
 
-**com.pax.market.android.app.sdk.custom.apis.dto.ApkLogDto**
+**com.pax.market.android.app.sdk.addon.apis.dto.ApkLogDto**
 
 The ApkLogDto
 

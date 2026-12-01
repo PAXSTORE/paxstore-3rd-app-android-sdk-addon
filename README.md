@@ -1,6 +1,6 @@
-# PAXSTORE 3rd App Android SDK Custom
+# PAXSTORE 3rd App Android SDK Addon
 
-This is the extention for the android sdk, which includes some special features that not exist in Android Sdk. The services currently include the following features:
+This is the extension for the android sdk, which includes some special features that not exist in Android Sdk. The services currently include the following features:
 
 ## Features
 
@@ -19,8 +19,8 @@ This is the extention for the android sdk, which includes some special features 
 Add the dependency
 
 ```
-    implementation 'com.whatspos.sdk:paxstore-3rd-app-android-sdk:11.0.0'
-    implementation 'com.whatspos.sdk:paxstore-3rd-app-android-sdk-custom:11.0.0'
+    implementation 'com.whatspos.sdk:paxstore-3rd-app-android-sdk:11.0.1'
+    implementation 'com.whatspos.sdk:paxstore-3rd-app-android-sdk-addon:11.0.1'
 ```
 
 ## Permissions
@@ -125,7 +125,7 @@ You can use **exclude()** method to exclude the conflict dependencies by **group
 
 e.g. To exclude 'com.google.code.gson:gson:2.8.5' in SDK, you can use below:
 
-    implementation ('com.whatspos.sdk:paxstore-3rd-app-android-sdk-custom:x.xx.xx'){
+    implementation ('com.whatspos.sdk:paxstore-3rd-app-android-sdk-addon:x.xx.xx'){
         exclude group: 'com.google.code.gson', module: 'gson'
     }
 

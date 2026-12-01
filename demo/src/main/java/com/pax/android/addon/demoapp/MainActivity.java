@@ -1,4 +1,4 @@
-package com.pax.android.custom.demoapp;
+package com.pax.android.addon.demoapp;
 
 import android.os.Bundle;
 import android.widget.Button;
@@ -7,8 +7,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.pax.market.android.app.sdk.custom.StoreSdkCustom;
-import com.pax.market.android.app.sdk.custom.apis.dto.ApkLogDto;
+import com.pax.market.android.app.sdk.addon.StoreSdkAddon;
+import com.pax.market.android.app.sdk.addon.apis.dto.ApkLogDto;
 import com.pax.market.api.sdk.java.base.dto.SdkObject;
 import com.pax.market.api.sdk.java.base.exception.NotInitException;
 
@@ -22,7 +22,7 @@ import java.util.concurrent.Executors;
 /**
  * A minimal demo which shows how to integrate the upload log file function:
  * 1. Append a test log entry into the app's own log file
- * 2. Upload the log file manually via StoreSdkCustom.getInstance().fileUploader()
+ * 2. Upload the log file manually via StoreSdkAddon.getInstance().fileUploader()
  *
  * The MaxStore-triggered upload flow is handled by {@link UploadLogcatService}.
  */
@@ -78,7 +78,7 @@ public class MainActivity extends AppCompatActivity {
         uploadExecutor.execute(() -> {
             String result;
             try {
-                SdkObject sdkObject = StoreSdkCustom.getInstance().fileUploader().uploadLogFile(logFile, apkLogDto);
+                SdkObject sdkObject = StoreSdkAddon.getInstance().fileUploader().uploadLogFile(logFile, apkLogDto);
                 String time = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date());
                 result = time + " Upload result:\nbusinessCode = " + sdkObject.getBusinessCode()
                         + "\nmessage = " + sdkObject.getMessage();

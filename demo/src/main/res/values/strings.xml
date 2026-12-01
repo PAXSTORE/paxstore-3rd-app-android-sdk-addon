@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">SDK Custom Demo</string>
+    <string name="app_name">SDK Addon Demo</string>
     <string name="label_demo_desc">Upload Log File demo:\n1. MaxStore triggers the upload command -> ThirdLogcatService (SDK) -> UploadLogcatService (app)\n2. You can also append test logs and upload manually below</string>
     <string name="label_append_log">Append a test log</string>
     <string name="label_upload_now">Upload log now</string>

@@ -1,4 +1,4 @@
-package com.pax.android.custom.demoapp;
+package com.pax.android.addon.demoapp;
 
 import android.content.Context;
 import android.util.Log;

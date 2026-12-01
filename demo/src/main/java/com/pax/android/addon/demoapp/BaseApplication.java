@@ -1,4 +1,4 @@
-package com.pax.android.custom.demoapp;
+package com.pax.android.addon.demoapp;
 
 import android.app.Application;
 import android.os.RemoteException;
@@ -13,8 +13,8 @@ public class BaseApplication extends Application {
     private static final String TAG = BaseApplication.class.getSimpleName();
 
     //todo make sure to replace with your own app's appKey and appSecret
-    private static final String appkey = "W9NQ1OT20751VD097W55";
-    private static final String appSecret = "S72A5X578Y503F9CQ44W8BYCHD84600B0XHAS30B";
+    private static final String appkey = "Your APPKEY";
+    private static final String appSecret = "Your APPSECRET";
 
     @Override
     public void onCreate() {

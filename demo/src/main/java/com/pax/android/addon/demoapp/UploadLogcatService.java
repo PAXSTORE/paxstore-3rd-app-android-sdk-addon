@@ -1,4 +1,4 @@
-package com.pax.android.custom.demoapp;
+package com.pax.android.addon.demoapp;
 
 import android.app.IntentService;
 import android.content.Intent;
@@ -9,9 +9,9 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
-import com.pax.market.android.app.sdk.custom.CommonConstants;
-import com.pax.market.android.app.sdk.custom.StoreSdkCustom;
-import com.pax.market.android.app.sdk.custom.apis.dto.ApkLogDto;
+import com.pax.market.android.app.sdk.addon.CommonConstants;
+import com.pax.market.android.app.sdk.addon.StoreSdkAddon;
+import com.pax.market.android.app.sdk.addon.apis.dto.ApkLogDto;
 import com.pax.market.android.app.sdk.util.NotificationUtils;
 import com.pax.market.api.sdk.java.base.dto.SdkObject;
 import com.pax.market.api.sdk.java.base.exception.NotInitException;
@@ -70,7 +70,7 @@ public class UploadLogcatService extends IntentService {
             apkLogDto.setLogFileName(uploadFile.getName());
             apkLogDto.setRemark(getString(R.string.app_name) + "-" + BuildConfig.VERSION_NAME);
 
-            SdkObject sdkObject = StoreSdkCustom.getInstance().fileUploader().uploadLogFile(uploadFile, apkLogDto);
+            SdkObject sdkObject = StoreSdkAddon.getInstance().fileUploader().uploadLogFile(uploadFile, apkLogDto);
             Log.w(TAG, "Upload result: " + sdkObject);
             showToast(sdkObject.toString());
 

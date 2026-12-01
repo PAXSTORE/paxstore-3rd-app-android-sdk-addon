@@ -1,6 +1,6 @@
-package com.pax.market.android.app.sdk.custom;
+package com.pax.market.android.app.sdk.addon;
 
-import static com.pax.market.android.app.sdk.custom.CommonConstants.ACTION_TO_DO_UPLOAD_LOGCAT;
+import static com.pax.market.android.app.sdk.addon.CommonConstants.ACTION_TO_DO_UPLOAD_LOGCAT;
 
 import android.app.IntentService;
 import android.content.Intent;
