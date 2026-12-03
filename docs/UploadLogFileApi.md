@@ -62,6 +62,13 @@ reference implementation: `AppLogManager.createFilteredLogCopy(context, beginDat
 filters the app's own log entries within the date range (`yyyy-MM-dd`, inclusive on both
 sides) and creates a copy file ready for upload.
 
+> **Note:** The demo implementation above is just an example. It is recommended that the
+> uploaded file be kept as small as possible: compress your logs into a zip archive before
+> uploading, and keep the archive within 5MB for the best performance. If the file is too
+> large, the upload may time out; in that case, increase the connection timeouts with
+> `setConnectTimeout`, `setReadTimeout` and `setWriteTimeout` (see the timeout example in
+> the `FileUploader` section below).
+
 #### Intent Extras
 
 When MaxStore triggers the upload log service, the Intent carries the following extra parameters:
@@ -110,9 +117,9 @@ increased for large file uploads:
 
 ```
     FileUploader uploader = StoreSdkAddon.getInstance().fileUploader();
-    uploader.setConnectTimeout(30000);
+    uploader.setConnectTimeout(60000);
     uploader.setReadTimeout(60000);
-    uploader.setWriteTimeout(120000);
+    uploader.setWriteTimeout(60000);
 ```
 
 #### 3. Upload Log File API

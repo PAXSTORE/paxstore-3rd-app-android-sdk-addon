@@ -13,8 +13,8 @@ public class BaseApplication extends Application {
     private static final String TAG = BaseApplication.class.getSimpleName();
 
     //todo make sure to replace with your own app's appKey and appSecret
-    private static final String appkey = "SV425WI89ISY260DV7LI";
-    private static final String appSecret = "3L73MDE15I4QHG4L479DU8IEF8F447RP64X2VS50";
+    private static final String appkey = "RL911OK5B1O117832NW2";
+    private static final String appSecret = "8B2ZLT665L5Q3D8UT3YZX5334B7NL441C20NOQWI";
 
     @Override
     public void onCreate() {
