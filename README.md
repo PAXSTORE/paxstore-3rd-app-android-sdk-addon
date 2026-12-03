@@ -99,18 +99,6 @@ The `demo` module is a minimal application which shows the full integration:
 - `AppLogManager`: a simple demo implementation of the app's own log collection (each line begins with `yyyy-MM-dd HH:mm:ss`), which you can replace with your own log implementation
 - `MainActivity`: append a test log and upload manually
 
-Build and install the demo:
-
-    ./gradlew :demo:assembleDebug
-
-## Publishing
-
-Release builds publish artifacts to `sdk/build/staging-deploy`:
-
-    ./gradlew :sdk:publish
-
-Snapshot versions (e.g. `1.0.1-SNAPSHOT`) are uploaded to the sonatype snapshots repository configured in `local.properties`.
-
 ## FAQ
 
 #### 1. How to resolve dependencies conflict?
