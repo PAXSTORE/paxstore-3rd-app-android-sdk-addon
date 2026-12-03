@@ -1,6 +1,6 @@
-# PAXSTORE 3rd App Android SDK Addon
+# PAXSTORE Third-Party App Android SDK Addon
 
-This is the extension for the android sdk, which includes some special features that not exist in Android Sdk. The services currently include the following features:
+This add-on extends [`paxstore-3rd-app-android-sdk`](https://github.com/PAXSTORE/paxstore-3rd-app-android-sdk) with additional capabilities. Currently available features:
 
 ## Features
 
