@@ -6,7 +6,7 @@ By integrating this method, you can upload log files to MaxStore.
 
 ### 2: Initialization of Sdk
 
-Refer to the [SetUp](../README.md)
+Refer to the [SetUp](../README.md#set-up)
 
 ### 3: Upload Log File API
 
