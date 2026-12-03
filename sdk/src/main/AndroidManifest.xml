@@ -8,10 +8,9 @@
 
         <!--  MaxStore sends the log upload command to this service,
               and this service forwards it to the application's own service
-              (with action com.sdk.ext.service.ACTION_TO_DO_UPLOAD_LOGCAT)  -->
-        <service android:name=".ThirdLogcatService"
+              (with action com.pax.market.android.app.sdk.addon.service.ACTION_NOTIFY_UPLOAD_LOGCAT)  -->
+        <service android:name=".ThirdPartyLogcatService"
             android:foregroundServiceType="dataSync"
-            android:permission="com.market.android.app.sdk.ext.UPLOAD_THIRD_LOGCAT"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.pax.market.service.ACTION_TO_NOTIFY_THIRD_APP_LOGCAT"/>

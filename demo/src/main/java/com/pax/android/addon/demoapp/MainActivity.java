@@ -2,6 +2,7 @@ package com.pax.android.addon.demoapp;
 
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -29,9 +30,14 @@ import java.util.concurrent.Executors;
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = MainActivity.class.getSimpleName();
+    private static final String DEFAULT_TITLE = "AppOperationLog";
 
     private TextView statusTextView;
     private Button btnUpload;
+    // Editable input boxes for the ApkLogDto fields, pre-filled with the default values
+    private EditText etTitle;
+    private EditText etLogFileName;
+    private EditText etRemark;
     // uploadLogFile() is a synchronous network API, it must not run on the main thread
     private final ExecutorService uploadExecutor = Executors.newSingleThreadExecutor();
 
@@ -41,6 +47,13 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         statusTextView = findViewById(R.id.tv_status);
+
+        etTitle = findViewById(R.id.et_title);
+        etTitle.setText(DEFAULT_TITLE);
+        etLogFileName = findViewById(R.id.et_log_file_name);
+        etLogFileName.setText(AppLogManager.getLogFile(getApplicationContext()).getName());
+        etRemark = findViewById(R.id.et_remark);
+        etRemark.setText(getString(R.string.app_name) + "-" + BuildConfig.VERSION_NAME);
 
         Button btnAppendLog = findViewById(R.id.btn_append_log);
         btnAppendLog.setOnClickListener(v -> {
@@ -66,11 +79,17 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
+        // Read the values from the input boxes,
+        // fall back to the defaults if the user cleared them
+        String title = etTitle.getText().toString().trim();
+        String logFileName = etLogFileName.getText().toString().trim();
+        String remark = etRemark.getText().toString().trim();
+
         final ApkLogDto apkLogDto = new ApkLogDto();
         apkLogDto.setPackageName(getPackageName());
-        apkLogDto.setTitle("AppOperationLog");
-        apkLogDto.setLogFileName(logFile.getName());
-        apkLogDto.setRemark(getString(R.string.app_name) + "-" + BuildConfig.VERSION_NAME);
+        apkLogDto.setTitle(title.isEmpty() ? DEFAULT_TITLE : title);
+        apkLogDto.setLogFileName(logFileName.isEmpty() ? logFile.getName() : logFileName);
+        apkLogDto.setRemark(remark.isEmpty() ? getString(R.string.app_name) + "-" + BuildConfig.VERSION_NAME : remark);
 
         btnUpload.setEnabled(false);
         updateStatus("Uploading...");

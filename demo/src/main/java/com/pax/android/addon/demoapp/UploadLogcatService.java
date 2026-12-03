@@ -19,8 +19,8 @@ import com.pax.market.api.sdk.java.base.exception.NotInitException;
 import java.io.File;
 
 /**
- * The service which receives the upload command forwarded by ThirdLogcatService
- * (action: com.sdk.ext.service.ACTION_TO_DO_UPLOAD_LOGCAT) and uploads
+ * The service which receives the upload command forwarded by ThirdPartyLogcatService
+ * (action: com.pax.market.android.app.sdk.addon.service.ACTION_NOTIFY_UPLOAD_LOGCAT) and uploads
  * the app log file to MaxStore.
  */
 public class UploadLogcatService extends IntentService {
@@ -44,8 +44,8 @@ public class UploadLogcatService extends IntentService {
         String beginDate = null;
         String endDate = null;
         if (intent != null) {
-            beginDate = intent.getStringExtra(CommonConstants.THIRD_LOGCAT_BEGIN_DATE);
-            endDate = intent.getStringExtra(CommonConstants.THIRD_LOGCAT_END_DATE);
+            beginDate = intent.getStringExtra(CommonConstants.THIRD_PARTY_LOGCAT_BEGIN_DATE);
+            endDate = intent.getStringExtra(CommonConstants.THIRD_PARTY_LOGCAT_END_DATE);
             String dateRange = (beginDate != null ? beginDate : "null") + " to " + (endDate != null ? endDate : "null");
             Log.w(TAG, "UploadLogcatService Date range: " + dateRange);
         }
