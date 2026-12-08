@@ -1,4 +1,4 @@
-package com.pax.android.customdemoapp;
+package com.pax.android.addon.demoapp;
 
 import android.content.Context;
 import android.util.Log;
@@ -57,18 +57,20 @@ public class AppLogManager {
 
     /**
      * Filter log entries by date range, write filtered content to a copy file,
-     * and return the copy file. Returns null if no matching entries.
+     * and return the copy file. If no log entries match the date range (or the
+     * log file does not exist), a copy file with a "no data" marker line is
+     * created instead, so the platform gets an explicit feedback.
+     * Returns null only when the copy file cannot be created (IO failure).
      *
      * @param context   Android context
      * @param beginDate begin date string (e.g. "2026-07-03"), inclusive
      * @param endDate   end date string (e.g. "2026-08-05"), inclusive
-     * @return the copy file containing filtered logs, or null
+     * @return the copy file containing filtered logs, the no-data copy file, or null on IO failure
      */
     public static File createFilteredLogCopy(Context context, String beginDate, String endDate) {
         File originalFile = getLogFile(context);
         if (!originalFile.exists()) {
             Log.w(TAG, "App log file does not exist");
-            return null;
         }
 
         SimpleDateFormat logDateFormat = new SimpleDateFormat(LOG_DATE_FORMAT, Locale.US);
@@ -96,35 +98,41 @@ public class AppLogManager {
         }
 
         StringBuilder filteredContent = new StringBuilder();
-        try (BufferedReader reader = new BufferedReader(
-                new InputStreamReader(new FileInputStream(originalFile), StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (line.trim().isEmpty()) {
-                    continue;
-                }
-                // Parse the date from the log line (format: "yyyy-MM-dd HH:mm:ss: ...")
-                if (line.length() >= LOG_DATE_FORMAT.length()) {
-                    String dateStr = line.substring(0, LOG_DATE_FORMAT.length());
-                    try {
-                        Date logDate = logDateFormat.parse(dateStr);
-                        if (logDate != null && isDateInRange(logDate, begin, end)) {
-                            filteredContent.append(line).append("\n");
+        if (originalFile.exists()) {
+            try (BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(new FileInputStream(originalFile), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    if (line.trim().isEmpty()) {
+                        continue;
+                    }
+                    // Parse the date from the log line (format: "yyyy-MM-dd HH:mm:ss: ...")
+                    if (line.length() >= LOG_DATE_FORMAT.length()) {
+                        String dateStr = line.substring(0, LOG_DATE_FORMAT.length());
+                        try {
+                            Date logDate = logDateFormat.parse(dateStr);
+                            if (logDate != null && isDateInRange(logDate, begin, end)) {
+                                filteredContent.append(line).append("\n");
+                            }
+                        } catch (ParseException e) {
+                            // Skip lines that don't match the expected format
+                            Log.w(TAG, "Skipping line with unparseable date: " + line);
                         }
-                    } catch (ParseException e) {
-                        // Skip lines that don't match the expected format
-                        Log.w(TAG, "Skipping line with unparseable date: " + line);
                     }
                 }
+            } catch (IOException e) {
+                Log.e(TAG, "Failed to read app log for filtering", e);
+                return null;
             }
-        } catch (IOException e) {
-            Log.e(TAG, "Failed to read app log for filtering", e);
-            return null;
         }
 
         if (filteredContent.length() == 0) {
-            Log.w(TAG, "No log entries found in the date range");
-            return null;
+            Log.w(TAG, "No log entries found in the date range, create a no-data copy file instead");
+            filteredContent.append("no data in [")
+                    .append(beginDate != null ? beginDate : "null")
+                    .append(" ~ ")
+                    .append(endDate != null ? endDate : "null")
+                    .append("]\n");
         }
 
         // Write filtered content to a copy file

@@ -3,4 +3,4 @@
 # directive in build.gradle.
 
 # keep the demo service which is started by the SDK with explicit action
--keep class com.pax.android.customdemoapp.UploadLogcatService { *; }
+-keep class com.pax.android.addon.demoapp.UploadLogcatService { *; }

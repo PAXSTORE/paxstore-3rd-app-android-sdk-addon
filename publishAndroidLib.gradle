@@ -24,7 +24,7 @@ if (secretPropsFile.exists()) {
 
 def PUBLISH_GROUP_ID = 'com.whatspos.sdk'
 
-def PUBLISH_ARTIFACT_ID = "paxstore-3rd-app-android-sdk-custom"
+def PUBLISH_ARTIFACT_ID = "paxstore-3rd-app-android-sdk-addon"
 
 def PUBLISH_VERSION = project.version //获取库gradle里配置好的版本号，只需要维护一份就可以。
 
@@ -51,10 +51,10 @@ publishing {
 
 
             pom {
-                name = 'paxstore-3rd-app-android-sdk-custom'
-                description = 'PAXSTORE 3rd App Android SDK custom provides the upload log file function for internal customers.'
+                name = 'paxstore-3rd-app-android-sdk-addon'
+                description = 'PAXSTORE 3rd App Android SDK Addon provides the upload log file function for third-party applications.'
                 // todo 请替换为实际的私有仓库地址
-                url ='https://github.com/PAXSTORE/paxstore-3rd-app-android-sdk-custom'
+                url ='https://github.com/PAXSTORE/paxstore-3rd-app-android-sdk-addon'
 
                 licenses {
                     license {
@@ -72,9 +72,9 @@ publishing {
 
                 scm {
                     // todo 请替换为实际的私有仓库地址
-                    connection = 'scm:git:github.com/PAXSTORE/paxstore-3rd-app-android-sdk-custom.git'
-                    developerConnection = 'scm:git:ssh://github.com/PAXSTORE/paxstore-3rd-app-android-sdk-custom.git'
-                    url = 'https://github.com/PAXSTORE/paxstore-3rd-app-android-sdk-custom/tree/master'
+                    connection = 'scm:git:github.com/PAXSTORE/paxstore-3rd-app-android-sdk-addon.git'
+                    developerConnection = 'scm:git:ssh://github.com/PAXSTORE/paxstore-3rd-app-android-sdk-addon.git'
+                    url = 'https://github.com/PAXSTORE/paxstore-3rd-app-android-sdk-addon/tree/master'
                 }
 
             }

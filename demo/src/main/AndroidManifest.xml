@@ -24,12 +24,12 @@
         </activity>
 
         <!--  The application's own service which receives the upload command
-              forwarded by ThirdLogcatService of the SDK  -->
+              forwarded by ThirdPartyLogcatService of the SDK  -->
         <service android:name=".UploadLogcatService"
             android:foregroundServiceType="dataSync"
             android:exported="false">
             <intent-filter>
-                <action android:name="com.sdk.ext.service.ACTION_TO_DO_UPLOAD_LOGCAT"/>
+                <action android:name="com.pax.market.android.app.sdk.addon.service.ACTION_NOTIFY_UPLOAD_LOGCAT"/>
                 <category android:name="${applicationId}"/>
             </intent-filter>
         </service>

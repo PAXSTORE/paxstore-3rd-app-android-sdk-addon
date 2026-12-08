@@ -1,4 +1,4 @@
-package com.pax.android.customdemoapp;
+package com.pax.android.addon.demoapp;
 
 import android.app.IntentService;
 import android.content.Intent;
@@ -9,9 +9,9 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
-import com.pax.market.android.app.sdk.custom.CommonConstants;
-import com.pax.market.android.app.sdk.custom.StoreSdkCustom;
-import com.pax.market.android.app.sdk.custom.apis.dto.ApkLogDto;
+import com.pax.market.android.app.sdk.addon.CommonConstants;
+import com.pax.market.android.app.sdk.addon.StoreSdkAddon;
+import com.pax.market.android.app.sdk.addon.apis.dto.ApkLogDto;
 import com.pax.market.android.app.sdk.util.NotificationUtils;
 import com.pax.market.api.sdk.java.base.dto.SdkObject;
 import com.pax.market.api.sdk.java.base.exception.NotInitException;
@@ -19,8 +19,8 @@ import com.pax.market.api.sdk.java.base.exception.NotInitException;
 import java.io.File;
 
 /**
- * The service which receives the upload command forwarded by ThirdLogcatService
- * (action: com.sdk.ext.service.ACTION_TO_DO_UPLOAD_LOGCAT) and uploads
+ * The service which receives the upload command forwarded by ThirdPartyLogcatService
+ * (action: com.pax.market.android.app.sdk.addon.service.ACTION_NOTIFY_UPLOAD_LOGCAT) and uploads
  * the app log file to MaxStore.
  */
 public class UploadLogcatService extends IntentService {
@@ -44,8 +44,8 @@ public class UploadLogcatService extends IntentService {
         String beginDate = null;
         String endDate = null;
         if (intent != null) {
-            beginDate = intent.getStringExtra(CommonConstants.THIRD_LOGCAT_BEGIN_DATE);
-            endDate = intent.getStringExtra(CommonConstants.THIRD_LOGCAT_END_DATE);
+            beginDate = intent.getStringExtra(CommonConstants.THIRD_PARTY_LOGCAT_BEGIN_DATE);
+            endDate = intent.getStringExtra(CommonConstants.THIRD_PARTY_LOGCAT_END_DATE);
             String dateRange = (beginDate != null ? beginDate : "null") + " to " + (endDate != null ? endDate : "null");
             Log.w(TAG, "UploadLogcatService Date range: " + dateRange);
         }
@@ -56,8 +56,10 @@ public class UploadLogcatService extends IntentService {
             File uploadFile = AppLogManager.createFilteredLogCopy(getApplicationContext(), beginDate, endDate);
 
             if (uploadFile == null) {
-                Log.w(TAG, "No log entries found in the specified date range, skip upload");
-                showToast(getString(R.string.msg_no_log_in_range));
+                // createFilteredLogCopy returns null only on IO failure;
+                // a "no data" file is returned when the date range has no log entries
+                Log.w(TAG, "Failed to create the filtered log copy, skip upload");
+                showToast(getString(R.string.msg_prepare_log_failed));
                 return;
             }
             Log.w(TAG, "Upload file: " + uploadFile.getAbsolutePath());
@@ -68,7 +70,7 @@ public class UploadLogcatService extends IntentService {
             apkLogDto.setLogFileName(uploadFile.getName());
             apkLogDto.setRemark(getString(R.string.app_name) + "-" + BuildConfig.VERSION_NAME);
 
-            SdkObject sdkObject = StoreSdkCustom.getInstance().fileUploader().uploadLogFile(uploadFile, apkLogDto);
+            SdkObject sdkObject = StoreSdkAddon.getInstance().fileUploader().uploadLogFile(uploadFile, apkLogDto);
             Log.w(TAG, "Upload result: " + sdkObject);
             showToast(sdkObject.toString());
 

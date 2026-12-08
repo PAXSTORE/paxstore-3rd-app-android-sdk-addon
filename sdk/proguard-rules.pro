@@ -41,6 +41,6 @@
 -keepnames interface com.fasterxml.jackson.** { *; }
 
 
--keep class com.pax.market.android.app.sdk.custom.apis.dto.** { *; }
+-keep class com.pax.market.android.app.sdk.addon.apis.dto.** { *; }
 
 -keep class com.pax.market.api.sdk.java.base.exception.** { *; }

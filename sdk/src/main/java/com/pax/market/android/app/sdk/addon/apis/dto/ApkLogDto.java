@@ -1,4 +1,4 @@
-package com.pax.market.android.app.sdk.custom.apis.dto;
+package com.pax.market.android.app.sdk.addon.apis.dto;
 
 public class ApkLogDto {
     private String packageName;

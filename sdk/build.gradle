@@ -33,7 +33,7 @@ android {
         exclude 'META-INF/NOTICE'
         exclude 'META-INF/LICENSE'
     }
-    namespace 'com.pax.market.android.app.sdk.custom'
+    namespace 'com.pax.market.android.app.sdk.addon'
     compileOptions {
         //It is strongly recommended to set it to Java 8 or Java 11 for the best compatibility.
         sourceCompatibility JavaVersion.VERSION_1_8
@@ -46,7 +46,7 @@ dependencies {
     compileOnly 'com.google.code.gson:gson:2.9.0'
     compileOnly 'org.slf4j:slf4j-android:1.7.25'
     compileOnly 'com.squareup.okhttp3:okhttp:4.12.0'
-    compileOnly 'com.whatspos.sdk:paxstore-3rd-app-android-sdk:11.0.0'
+    compileOnly 'com.whatspos.sdk:paxstore-3rd-app-android-sdk:11.0.1'
 }
 
 apply from :"../publishAndroidLib.gradle"
